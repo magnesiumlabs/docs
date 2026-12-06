@@ -1,7 +1,7 @@
 import { execSync } from 'node:child_process';
 import { defineConfig } from 'vitepress';
 import baseConfig from '@frontfactory/vitepress-theme/config';
-import { generateOgImages, ogImageName, type OgPage } from './og';
+import { generateOgImages, ogImageName, type OgPage } from './og.ts';
 
 const description = 'Sass toolkit for managing design tokens as CSS custom properties.';
 const hostname = 'https://magnesium.dev';
