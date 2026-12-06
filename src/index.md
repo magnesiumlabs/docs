@@ -9,6 +9,10 @@ hero:
   tagline: "Stateless. Explicit. Composable."
   quote: "<strong>Magnesium</strong> — light as the metal it is named after, strong enough to hold a whole design system together."
   command: npm install @magnesium/theme
+  image:
+    light: /hero-illustration.svg
+    dark: /hero-illustration-dark.svg
+    alt: ""
   actions:
     - theme: brand
       text: Get Started
