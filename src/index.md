@@ -7,6 +7,7 @@ hero:
   name: "by Front Factory"
   text: "A Sass toolkit for design tokens."
   tagline: "Stateless. Explicit. Composable."
+  quote: "<strong>Magnesium</strong> — light as the metal it is named after, strong enough to hold a whole design system together."
   command: npm install @magnesium/theme
   actions:
     - theme: brand
