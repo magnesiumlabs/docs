@@ -175,7 +175,8 @@ gtag('config', '${gaId}');`
                 text: 'Guide',
                 link: '/guide/getting-started'
             },
-            versionLine ? { text: versionLine, items: [changelog] } : changelog
+            // Without a version line there is no version menu to hold the changelog.
+            ...(versionLine ? [] : [changelog])
         ],
         sidebar: [
             {
@@ -247,6 +248,7 @@ gtag('config', '${gaId}');`
         },
         ff: {
             navOrder: 'menu-first',
+            ...(versionLine && { versions: { current: versionLine, items: [changelog] } }),
             footerColumns: [
                 {
                     title: 'Guide',
