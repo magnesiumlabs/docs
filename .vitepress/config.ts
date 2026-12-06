@@ -1,4 +1,3 @@
-import { execSync } from 'node:child_process';
 import { defineConfig } from 'vitepress';
 import baseConfig from '@frontfactory/vitepress-theme/config';
 import { generateOgImages, ogImageName, type OgPage } from './og.ts';
@@ -30,16 +29,6 @@ const changelog = {
 };
 const ogImage = `${hostname}/og-image.png`;
 const ogImageAlt = 'Magnesium — a Sass toolkit for design tokens';
-// `lastUpdated` and the sitemap's <lastmod> come from git history; a shallow clone flattens them
-// all to the same recent commit, so say so instead of silently shipping wrong dates.
-try {
-    if (execSync('git rev-parse --is-shallow-repository', { stdio: ['ignore', 'pipe', 'ignore'] }).toString().trim() === 'true') {
-        console.warn('\n[docs] Shallow git clone detected: "Last updated" dates and sitemap <lastmod> will be inaccurate. Fetch the full history (git fetch --unshallow).\n');
-    }
-} catch {
-    // Not a git checkout (e.g. source archive): nothing to warn about.
-}
-
 const ogPages = new Map<string, OgPage>();
 const repository = 'https://github.com/magnesiumlabs/magnesium';
 
@@ -49,7 +38,6 @@ export default defineConfig({
     description,
     lang: 'en-US',
     srcDir: 'src/',
-    lastUpdated: true,
     cleanUrls: true,
     sitemap: {
         hostname,
@@ -113,8 +101,7 @@ export default defineConfig({
                     url: canonical,
                     inLanguage: 'en-US',
                     image: pageImage,
-                    isPartOf: { '@id': `${hostname}/#website` },
-                    ...(pageData.lastUpdated && { dateModified: new Date(pageData.lastUpdated).toISOString() })
+                    isPartOf: { '@id': `${hostname}/#website` }
                 }
             ];
 
@@ -162,13 +149,6 @@ gtag('config', '${gaId}');`
         siteTitle: 'Magnesium',
         search: {
             provider: 'local'
-        },
-        lastUpdated: {
-            text: 'Last updated'
-        },
-        editLink: {
-            pattern: 'https://github.com/magnesiumlabs/docs/edit/main/src/:path',
-            text: 'Edit this page on GitHub'
         },
         nav: [
             {
