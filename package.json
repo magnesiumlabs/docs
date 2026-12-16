@@ -19,7 +19,7 @@
     },
     "dependencies": {
         "@fontsource-variable/montserrat": "^5.3.1",
-        "@frontfactory/vitepress-theme": "^1.13.1",
+        "@frontfactory/vitepress-theme": "^1.14.0",
         "vitepress": "^2.0.0-alpha.21",
         "vue": "^3.5.47"
     }
