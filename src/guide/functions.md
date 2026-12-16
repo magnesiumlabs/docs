@@ -5,15 +5,23 @@ description: API reference for Magnesium's Sass functions for building prefixed 
 
 # Functions
 
-## `name($name...)`
+## `name()`
 
-Builds a hyphenated, prefixed string from one or more parts. `null` parts are skipped. Returns a plain **string**, not a CSS variable — use `ref()` when you need a `var()` expression.
+```scss
+@function name($name...)
+```
+
+Builds a hyphenated, prefixed string from one or more parts. `null` parts are skipped. Returns a plain string, not a CSS variable: use [`ref()`](#ref) when you need a `var()` expression.
 
 ### Parameters
 
-| Parameter | Description             | Default     |
-|-----------|-------------------------|-------------|
-| `$name`   | One or more name parts. | —           |
+| Parameter | Type     | Description             | Default |
+|-----------|----------|-------------------------|---------|
+| `$name`   | `string` | One or more name parts. | —       |
+
+### Returns
+
+`string`: the parts joined with hyphens, behind the configured prefix.
 
 ### Usage
 
@@ -30,15 +38,23 @@ Use `name()` when you need the raw string to build a custom property name progra
 
 ---
 
-## `ref($token)`
+## `ref()`
 
-Returns a `var()` expression for a token name, using the configured prefix. Use this to reference a token across namespaces without hardcoding the prefix.
+```scss
+@function ref($token)
+```
+
+Returns a `var()` expression for a token name, using the configured prefix. Use it to reference a token across namespaces without hardcoding the prefix.
 
 ### Parameters
 
-| Parameter | Description      | Default     |
-|-----------|------------------|-------------|
-| `$token`  | The token name.  | —           |
+| Parameter | Type     | Description                                           | Default |
+|-----------|----------|-------------------------------------------------------|---------|
+| `$token`  | `string` | The token name, namespace included (`"sys-primary"`). | —       |
+
+### Returns
+
+`var()`: a reference to the prefixed custom property, without fallback.
 
 ### Usage
 
@@ -60,16 +76,24 @@ Returns a `var()` expression for a token name, using the configured prefix. Use 
 
 ---
 
-## `refs($tokens, $namespace)`
+## `refs()`
 
-Transforms a tokens map into `var()` references with fallback values. The Sass map structure is preserved — nested maps remain nested, but their keys are joined into hyphenated CSS variable names. `null` values are preserved as-is.
+```scss
+@function refs($tokens, $namespace: null)
+```
+
+Transforms a tokens map into `var()` references with fallback values. `null` values are kept as they are.
 
 ### Parameters
 
-| Parameter    | Description                              | Default     |
-|--------------|------------------------------------------|-------------|
-| `$tokens`    | The tokens map.                          | —           |
-| `$namespace` | Namespace to prepend (without prefix).   | `null`      |
+| Parameter    | Type     | Description                            | Default |
+|--------------|----------|----------------------------------------|---------|
+| `$tokens`    | `map`    | The tokens map.                        | —       |
+| `$namespace` | `string` | Namespace to prepend (without prefix). | `null`  |
+
+### Returns
+
+`map`: the same structure as `$tokens`, each value replaced by `var(--<name>, <value>)`.
 
 ### Usage
 
@@ -89,7 +113,9 @@ $refs: theme.refs($tokens, "button");
 // )
 ```
 
-Nested maps — the Sass structure is kept, keys are joined in the CSS variable name:
+### With nested maps
+
+The Sass structure is kept: nested maps stay nested, and their keys are joined in the custom property name.
 
 ```scss
 $tokens: (
@@ -104,16 +130,24 @@ $refs: theme.refs($tokens, "button");
 
 ---
 
-## `validation($refs, $tokens)`
+## `validation()`
 
-Validates user-provided tokens against a reference schema. Returns `$tokens` unchanged if valid. Throws `@error` with the list of supported tokens if an unknown key is found.
+```scss
+@function validation($refs, $tokens)
+```
+
+Validates user-provided tokens against a reference schema. Throws `@error` with the list of supported tokens if an unknown key is found.
 
 ### Parameters
 
-| Parameter | Description                                     | Default     |
-|-----------|-------------------------------------------------|-------------|
-| `$refs`   | The reference schema — a map or list of keys.   | —           |
-| `$tokens` | The user-provided tokens map to validate.       | —           |
+| Parameter | Type          | Description                                  | Default |
+|-----------|---------------|----------------------------------------------|---------|
+| `$refs`   | `map \| list` | The reference schema: a map or list of keys. | —       |
+| `$tokens` | `map`         | The user-provided tokens map to validate.    | —       |
+
+### Returns
+
+`map`: `$tokens`, unchanged.
 
 ### Usage
 
@@ -133,13 +167,15 @@ $validated: theme.validation($refs, $tokens);
 // → returns $tokens unchanged
 ```
 
-A list can also be used as `$refs`:
+### With a list
+
+A list of keys can replace the map as `$refs`:
 
 ```scss
 $refs: ("text-color", "font-size");
 ```
 
-### Error case
+### Errors
 
 Passing an unsupported token key throws a compile-time error:
 
@@ -154,18 +190,26 @@ $validated: theme.validation($refs, $tokens);
 
 ---
 
-## `variable($tokens, $token, $namespace, $fallback)`
+## `variable()`
+
+```scss
+@function variable($tokens, $token, $namespace: null, $fallback: false)
+```
 
 Returns a `var()` expression for a single token key. Throws `@error` if the token is not in the map.
 
 ### Parameters
 
-| Parameter    | Description                              | Default     |
-|--------------|------------------------------------------|-------------|
-| `$tokens`    | The tokens map.                          | —           |
-| `$token`     | The token key to look up.                | —           |
-| `$namespace` | Namespace to prepend (without prefix).   | `null`      |
-| `$fallback`  | Include the token value as CSS fallback. | `false`     |
+| Parameter    | Type     | Description                              | Default |
+|--------------|----------|------------------------------------------|---------|
+| `$tokens`    | `map`    | The tokens map.                          | —       |
+| `$token`     | `string` | The token key to look up.                | —       |
+| `$namespace` | `string` | Namespace to prepend (without prefix).   | `null`  |
+| `$fallback`  | `bool`   | Include the token value as CSS fallback. | `false` |
+
+### Returns
+
+`var()`: a reference to the token's custom property, with its value as fallback when `$fallback` is `true`.
 
 ### Usage
 
@@ -189,7 +233,7 @@ $tokens: (
 ```
 :::
 
-With fallback:
+### With `$fallback`
 
 ::: code-group
 ```scss
@@ -205,7 +249,7 @@ With fallback:
 ```
 :::
 
-Without namespace:
+### Without `$namespace`
 
 ::: code-group
 ```scss

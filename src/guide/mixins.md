@@ -5,23 +5,27 @@ description: API reference for Magnesium's Sass mixins to emit, validate, and sc
 
 # Mixins
 
-## `emit($tokens, $namespace, $include, $exclude, $layer)`
+## `emit()`
+
+```scss
+@mixin emit($tokens, $namespace: null, $include: null, $exclude: null, $layer: null)
+```
 
 Emits CSS custom property declarations from a tokens map. Nested maps are flattened recursively.
 
 ::: info Null vs falsy
-`null` values are **silently skipped** — no custom property is emitted. Falsy values such as `0`, `0px`, or `false` are emitted as-is, since they are valid CSS values.
+`null` values are **silently skipped**: no custom property is emitted. Falsy values such as `0`, `0px` or `false` are emitted as they are, since they are valid CSS values.
 :::
 
 ### Parameters
 
-| Parameter    | Description                                              | Default |
-|--------------|----------------------------------------------------------|---------|
-| `$tokens`    | The tokens map.                                          | —       |
-| `$namespace` | Namespace to prepend (without prefix).                   | `null`  |
-| `$include`   | List of top-level keys to emit. All others are skipped.  | `null`  |
-| `$exclude`   | List of top-level keys to skip.                          | `null`  |
-| `$layer`     | CSS cascade layer name. Wraps output in `@layer`.        | `null`  |
+| Parameter    | Type     | Description                                             | Default |
+|--------------|----------|---------------------------------------------------------|---------|
+| `$tokens`    | `map`    | The tokens map.                                         | —       |
+| `$namespace` | `string` | Namespace to prepend (without prefix).                  | `null`  |
+| `$include`   | `list`   | List of top-level keys to emit. All others are skipped. | `null`  |
+| `$exclude`   | `list`   | List of top-level keys to skip.                         | `null`  |
+| `$layer`     | `string` | CSS cascade layer name. Wraps output in `@layer`.       | `null`  |
 
 `$include` and `$exclude` match top-level keys only: a nested map is kept or dropped as a whole, and the keys inside it
 cannot be filtered.
@@ -50,7 +54,7 @@ $tokens: (
 ```
 :::
 
-### Filtering with `$include` / `$exclude`
+### With `$include` / `$exclude`
 
 ::: code-group
 ```scss
@@ -66,7 +70,7 @@ $tokens: (
 ```
 :::
 
-When both are provided, `$exclude` applies on top of `$include` — a key must be in `$include` **and** not in `$exclude` to be emitted:
+When both are provided, `$exclude` applies on top of `$include`: a key must be in `$include` **and** not in `$exclude` to be emitted:
 
 ::: code-group
 ```scss
@@ -89,7 +93,7 @@ When both are provided, `$exclude` applies on top of `$include` — a key must b
 ```
 :::
 
-### Cascade layers with `$layer`
+### With `$layer`
 
 ::: code-group
 ```scss
@@ -108,7 +112,7 @@ When both are provided, `$exclude` applies on top of `$include` — a key must b
 ```
 :::
 
-### Nested maps
+### With nested maps
 
 ::: code-group
 ```scss
@@ -134,20 +138,24 @@ $tokens: (
 
 ---
 
-## `theme($refs, $tokens, $namespace, $include, $exclude, $layer)`
+## `theme()`
 
-Validates user-provided tokens against a reference schema, then emits the custom property declarations in one call. Throws `@error` on unknown tokens. `$include`, `$exclude` and `$layer` behave exactly as in [`emit()`](#emit-tokens-namespace-include-exclude-layer).
+```scss
+@mixin theme($refs, $tokens, $namespace: null, $include: null, $exclude: null, $layer: null)
+```
+
+Validates user-provided tokens against a reference schema, then emits the custom property declarations in one call. Throws `@error` on unknown tokens. `$include`, `$exclude` and `$layer` behave exactly as in [`emit()`](#emit).
 
 ### Parameters
 
-| Parameter    | Description                                               | Default |
-|--------------|-----------------------------------------------------------|---------|
-| `$refs`      | Reference schema — a map or list of supported token keys. | —       |
-| `$tokens`    | The user-provided tokens map.                             | —       |
-| `$namespace` | Namespace to prepend (without prefix).                    | `null`  |
-| `$include`   | List of top-level keys to emit.                           | `null`  |
-| `$exclude`   | List of top-level keys to skip.                           | `null`  |
-| `$layer`     | CSS cascade layer name. Wraps output in `@layer`.         | `null`  |
+| Parameter    | Type          | Description                                              | Default |
+|--------------|---------------|----------------------------------------------------------|---------|
+| `$refs`      | `map \| list` | Reference schema: a map or list of supported token keys. | —       |
+| `$tokens`    | `map`         | The user-provided tokens map.                            | —       |
+| `$namespace` | `string`      | Namespace to prepend (without prefix).                   | `null`  |
+| `$include`   | `list`        | List of top-level keys to emit.                          | `null`  |
+| `$exclude`   | `list`        | List of top-level keys to skip.                          | `null`  |
+| `$layer`     | `string`      | CSS cascade layer name. Wraps output in `@layer`.        | `null`  |
 
 ### Usage
 
@@ -172,7 +180,7 @@ $refs: (
 ```
 :::
 
-### Cascade layer with `$layer`
+### With `$layer`
 
 ::: code-group
 ```scss
@@ -192,19 +200,23 @@ $refs: (
 
 ---
 
-## `scheme($scheme, $selector, $layer)`
+## `scheme()`
+
+```scss
+@mixin scheme($scheme: "light", $selector: null, $layer: null)
+```
 
 Scopes content to a color scheme. Without `$selector`, wraps in a `@media (prefers-color-scheme)` query. With `$selector`, wraps in a selector rule instead. With `$layer`, wraps the whole output in a named cascade layer.
 
 ### Parameters
 
-| Parameter   | Description                                                              | Default   |
-|-------------|--------------------------------------------------------------------------|-----------|
-| `$scheme`   | The color scheme: `"light"` or `"dark"`.                                 | `"light"` |
-| `$selector` | A CSS selector to scope content. Bypasses the media query when provided. | `null`    |
-| `$layer`    | CSS cascade layer name. Wraps the whole output in `@layer`.              | `null`    |
+| Parameter   | Type     | Description                                                              | Default   |
+|-------------|----------|--------------------------------------------------------------------------|-----------|
+| `$scheme`   | `string` | The color scheme: `"light"` or `"dark"`.                                 | `"light"` |
+| `$selector` | `string` | A CSS selector to scope content. Bypasses the media query when provided. | `null`    |
+| `$layer`    | `string` | CSS cascade layer name. Wraps the whole output in `@layer`.              | `null`    |
 
-### Usage — media query
+### Usage
 
 ::: code-group
 ```scss
@@ -226,7 +238,7 @@ Scopes content to a color scheme. Without `$selector`, wraps in a `@media (prefe
 ```
 :::
 
-### Usage — explicit selector
+### With `$selector`
 
 ::: code-group
 ```scss
@@ -242,9 +254,9 @@ Scopes content to a color scheme. Without `$selector`, wraps in a `@media (prefe
 ```
 :::
 
-### Usage — cascade layer
+### With `$layer`
 
-`$layer` wraps the whole output — media query or selector — in a named layer, so light and dark declarations share the same cascade layer.
+`$layer` wraps the whole output, media query or selector, in a named layer, so light and dark declarations share the same cascade layer.
 
 ::: code-group
 ```scss

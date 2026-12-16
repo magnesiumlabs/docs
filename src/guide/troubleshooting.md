@@ -14,7 +14,7 @@ Error: Can't find stylesheet to import.
   @use "@magnesium/theme";
 ```
 
-Sass does not resolve packages from `node_modules` by default. Add `--load-path=node_modules` to the CLI, or use the [`pkg:` importer](./getting-started#pkg-importer) in toolchains that support it. See [Sass command line](./getting-started#sass-command-line).
+Sass does not resolve packages from `node_modules` by default. Add it to the load path: `--load-path=node_modules` on the command line, `loadPaths: ['node_modules']` in the JavaScript API. The `pkg:` importer alone is not enough, because Magnesium loads its own `@unsass/*` dependencies by bare name. See [Load path](./getting-started#load-path).
 
 ## This module was already loaded
 
@@ -44,7 +44,7 @@ Error: This module was already loaded, so it can't be configured using "with".
 Error: "Unsupported token: 'b'. Supported tokens: 'a'"
 ```
 
-Raised by [`theme()`](./mixins#theme-refs-tokens-namespace-include-exclude-layer) and [`validation()`](./functions#validation-refs-tokens) when a key is missing from the reference schema. Fix the typo, or add the key to `$refs`.
+Raised by [`theme()`](./mixins#theme) and [`validation()`](./functions#validation) when a key is missing from the reference schema. Fix the typo, or add the key to `$refs`.
 
 ## Unknown token
 
@@ -52,7 +52,7 @@ Raised by [`theme()`](./mixins#theme-refs-tokens-namespace-include-exclude-layer
 Error: "Unknown token: 'b'. Available tokens: 'a'"
 ```
 
-Raised by [`variable()`](./functions#variable-tokens-token-namespace-fallback) when the key is not in the tokens map you passed.
+Raised by [`variable()`](./functions#variable) when the key is not in the tokens map you passed.
 
 ## Invalid color scheme
 
@@ -60,8 +60,8 @@ Raised by [`variable()`](./functions#variable-tokens-token-namespace-fallback) w
 Error: "Invalid color scheme 'blue'. Choose one of 'light, dark'."
 ```
 
-[`scheme()`](./mixins#scheme-scheme-selector-layer) only accepts `"light"` or `"dark"`. For any other theme, emit the tokens in a plain selector rule such as `[data-theme='brand'] { … }` instead of `scheme()`.
+[`scheme()`](./mixins#scheme) only accepts `"light"` or `"dark"`. For any other theme, emit the tokens in a plain selector rule such as `[data-theme='brand'] { … }` instead of `scheme()`.
 
 ## A token is not emitted
 
-`null` values are skipped on purpose, and `$include` / `$exclude` filter top-level keys before emission: a key inside a nested map cannot be listed on its own. See [`emit()`](./mixins#emit-tokens-namespace-include-exclude-layer).
+`null` values are skipped on purpose, and `$include` / `$exclude` filter top-level keys before emission: a key inside a nested map cannot be listed on its own. See [`emit()`](./mixins#emit).

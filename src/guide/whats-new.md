@@ -45,11 +45,11 @@ Returns a `var()` reference for a token by name, using the configured prefix. Us
 
 ## New: `$layer` on `emit()` and `theme()`
 
-Wrap any token emission in a named CSS cascade layer with the `$layer` parameter. See [`emit()`](./mixins#emit-tokens-namespace-include-exclude-layer).
+Wrap any token emission in a named CSS cascade layer with the `$layer` parameter. See [`emit()`](./mixins#emit).
 
 ## New: `$selector` and `$layer` on `scheme()`
 
-Scope a color scheme to an explicit CSS selector instead of a `@media` query — useful for user-controlled theme switching — and wrap it in a named cascade layer so light and dark declarations share the same layer. See [`scheme()`](./mixins#scheme-scheme-selector-layer).
+Scope a color scheme to an explicit CSS selector instead of a `@media` query — useful for user-controlled theme switching — and wrap it in a named cascade layer so light and dark declarations share the same layer. See [`scheme()`](./mixins#scheme).
 
 ## New: `$namespace` replaces `$prefix` / `$component`
 

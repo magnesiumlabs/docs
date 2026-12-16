@@ -18,15 +18,19 @@ Magnesium outputs plain CSS custom properties, supported by every modern browser
 
 ## Installation
 
-```bash
+::: code-group
+```sh [npm]
 npm install @magnesium/theme
 ```
 
-## Playground
+```sh [yarn]
+yarn add @magnesium/theme
+```
 
-Try it live on StackBlitz:
-
-[Open in StackBlitz](https://stackblitz.com/~/github.com/magnesiumlabs/magnesium)
+```sh [pnpm]
+pnpm add @magnesium/theme
+```
+:::
 
 ## Usage
 
@@ -52,25 +56,36 @@ $tokens: (
 ```
 :::
 
-## `pkg:` importer
+## Load path
 
-If your toolchain uses the Sass `pkg:` importer (Vite, modern bundlers), use the package name directly:
+Dart Sass does not look inside `node_modules` on its own. Add it to the load path, on the command line or in the
+JavaScript API:
 
-```scss
-@use "pkg:@magnesium/theme" with ($prefix: "ds");
-```
-
-Both forms are equivalent — use whichever your setup requires.
-
-## Sass command line
-
-The Sass CLI does not look inside `node_modules` on its own. Point it there with `--load-path`:
-
-```bash
+::: code-group
+```sh [CLI]
 sass --load-path=node_modules src/styles.scss dist/styles.css
 ```
 
+```js [JavaScript API]
+import * as sass from 'sass';
+
+const { css } = sass.compile('src/styles.scss', { loadPaths: ['node_modules'] });
+```
+:::
+
 Without it, compilation fails with `Can't find stylesheet to import`. See [Troubleshooting](./troubleshooting).
+
+::: info `pkg:` URLs do not replace the load path
+Sass's Node.js package importer (`--pkg-importer=node`, or `NodePackageImporter` in the JavaScript API) can load
+`@use "pkg:@magnesium/theme"`, but Magnesium itself loads its `@unsass/*` dependencies by bare package name. Those
+still need `node_modules` on the load path, so keep it there either way.
+:::
+
+## Playground
+
+Try it live on StackBlitz:
+
+[Open in StackBlitz](https://stackblitz.com/~/github.com/magnesiumlabs/magnesium)
 
 ## Coming from v4?
 

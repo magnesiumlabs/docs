@@ -170,16 +170,21 @@ gtag('config', '${gaId}');`
                         link: '/guide/what-is-magnesium'
                     },
                     {
-                        text: 'What\'s New in v5',
-                        link: '/guide/whats-new'
-                    },
-                    {
                         text: 'Getting Started',
                         link: '/guide/getting-started'
                     },
                     {
                         text: 'Configuration',
                         link: '/guide/configuration'
+                    }
+                ]
+            },
+            {
+                text: 'Guides',
+                items: [
+                    {
+                        text: 'Patterns',
+                        link: '/guide/patterns'
                     }
                 ]
             },
@@ -193,10 +198,6 @@ gtag('config', '${gaId}');`
                     {
                         text: 'Mixins',
                         link: '/guide/mixins'
-                    },
-                    {
-                        text: 'Patterns',
-                        link: '/guide/patterns'
                     }
                 ]
             },
@@ -212,6 +213,10 @@ gtag('config', '${gaId}');`
             {
                 text: 'Migration',
                 items: [
+                    {
+                        text: 'What\'s New in v5',
+                        link: '/guide/whats-new'
+                    },
                     {
                         text: 'Migrating from v4',
                         link: '/guide/migration'
