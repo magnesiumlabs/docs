@@ -6,12 +6,26 @@
  * Magnesium's own convention.
  *
  * The brand pair comes from the logo gradient: blue #0071d7 to cyan #00b2e9. On the light paper the
- * blue only reaches 4.28:1, so text and buttons use a deeper shade of it to pass WCAG AA (5.42:1;
+ * blue only reaches 4.43:1, so text and buttons use a deeper shade of it to pass WCAG AA (5.61:1;
  * white on it 6.12:1); hover goes deeper still. The dark theme's cyan clears 10.4:1.
  * --mg-accent-alt is site-only: the other end of the gradient, shaded to stay legible as text.
+ *
+ * The theme's light neutrals are warm (a cream paper); Magnesium uses plain greys instead, with no
+ * hue, so the brand colours stay on the accents only. Every text tone keeps at least the theme's
+ * contrast on every surface.
  */
 
 :root {
+    --ff-color-paper: #f5f5f5;
+    --ff-color-surface: #fcfcfc;
+    --ff-color-surface-alt: #ededed;
+    --ff-color-secondary: #e7e7e7;
+    --ff-color-ink: #1a1a1a;
+    --ff-color-ink-muted: #4a4a4a;
+    --ff-color-ink-faint: #5e5e5e;
+    --ff-color-rule: #e0e0e0;
+    --ff-color-rule-strong: #cbcbcb;
+
     --ff-color-accent: #005fc4;
     --ff-color-accent-hover: #004fa8;
     --ff-color-accent-contrast: #fff;
