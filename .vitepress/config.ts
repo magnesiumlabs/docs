@@ -1,5 +1,5 @@
 import { defineConfig } from 'vitepress';
-import baseConfig from '@frontfactory/vitepress-theme/config';
+import baseConfig, { ffTransformPageData } from '@frontfactory/vitepress-theme/config';
 import { generateOgImages, ogImageName, type OgPage } from './og.ts';
 
 const description = 'Sass toolkit for managing design tokens as CSS custom properties.';
@@ -43,7 +43,7 @@ export default defineConfig({
         hostname,
         transformItems: items => items.filter(item => !item.url.includes('404'))
     },
-    transformPageData(pageData) {
+    transformPageData(pageData, ctx) {
         // Home and the 404 keep the static brand image; every other page gets its own.
         if (pageData.relativePath !== 'index.md' && !pageData.isNotFound) {
             ogPages.set(pageData.relativePath, {
@@ -51,6 +51,9 @@ export default defineConfig({
                 description: pageData.description || description
             });
         }
+
+        // Overriding the hook drops the theme's own: call it so "Copy as Markdown" gets the source.
+        return ffTransformPageData(pageData, ctx);
     },
     buildEnd(siteConfig) {
         generateOgImages(ogPages, siteConfig.outDir);
@@ -228,6 +231,7 @@ gtag('config', '${gaId}');`
         },
         ff: {
             navOrder: 'menu-first',
+            pageActions: true,
             ...(versionLine && { versions: { current: versionLine, items: [changelog] } }),
             footerColumns: [
                 {
