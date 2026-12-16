@@ -223,7 +223,7 @@ gtag('config', '${gaId}');`
             }
         ],
         footer: {
-            message: 'Released under the MIT License.',
+            message: 'Developed with love.',
             copyright: `Copyright © 2022-${new Date().getFullYear()} <a href="https://frontfactory.dev">Front Factory</a> - <a href="https://damev.in">Boris Damevin</a>.`
         },
         ff: {
