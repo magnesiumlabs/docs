@@ -4,16 +4,27 @@
  * Restyle only through these --ff-* custom properties; the theme itself is never edited here.
  * Hover already only shifts colour/light in the shared theme (no position movement), matching
  * Magnesium's own convention.
+ *
+ * The brand pair comes from the logo gradient: blue #0071d7 to cyan #00b2e9. On the light paper the
+ * blue only reaches 4.28:1, so text and buttons use a deeper shade of it to pass WCAG AA (5.42:1;
+ * white on it 6.12:1); hover goes deeper still. The dark theme's cyan clears 10.4:1.
+ * --mg-accent-alt is site-only: the other end of the gradient, shaded to stay legible as text.
  */
 
 :root {
-    --ff-color-accent: #0071d7;
-    --ff-color-accent-hover: #0058a8;
+    --ff-color-accent: #005fc4;
+    --ff-color-accent-hover: #004fa8;
+    --ff-color-accent-contrast: #fff;
     --ff-color-accent-soft: rgb(0 113 215 / 9%);
-    --ff-color-accent-glow: rgb(0 113 215 / 16%);
+    --ff-color-accent-glow: rgb(0 113 215 / 18%);
 
     /* Display font for headings — Montserrat (closest free match to the logo's Gotham-style Pier Sans) */
     --ff-font-display: 'Montserrat Variable', var(--vp-font-family-base);
+
+    /* The theme ships the two hero washes off; the brand wants them on. */
+    --ff-hero-glow-opacity: 1;
+
+    --mg-accent-alt: #00738f;
 }
 
 .dark {
@@ -21,5 +32,13 @@
     --ff-color-accent-hover: #6fe0ff;
     --ff-color-accent-contrast: #06121e;
     --ff-color-accent-soft: rgb(54 211 255 / 13%);
-    --ff-color-accent-glow: rgb(54 211 255 / 20%);
+    --ff-color-accent-glow: rgb(54 211 255 / 22%);
+
+    --mg-accent-alt: #8fb4ff;
+}
+
+/* Hovered cards take the other end of the brand gradient on their index, so the grid answers the
+   pointer in both brand colours. */
+.ff-theme .ff-feature-linked:hover .ff-feature-index::before {
+    color: var(--mg-accent-alt);
 }
