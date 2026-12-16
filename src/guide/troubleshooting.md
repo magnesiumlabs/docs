@@ -60,8 +60,8 @@ Raised by [`variable()`](./functions#variable-tokens-token-namespace-fallback) w
 Error: "Invalid color scheme 'blue'. Choose one of 'light, dark'."
 ```
 
-[`scheme()`](./mixins#scheme-scheme-selector-layer) only accepts `"light"` or `"dark"`. To target another theme, pass a `$selector` instead.
+[`scheme()`](./mixins#scheme-scheme-selector-layer) only accepts `"light"` or `"dark"`. For any other theme, emit the tokens in a plain selector rule such as `[data-theme='brand'] { … }` instead of `scheme()`.
 
 ## A token is not emitted
 
-`null` values are skipped on purpose, and `$include` / `$exclude` filter keys before emission. See [`emit()`](./mixins#emit-tokens-namespace-include-exclude-layer).
+`null` values are skipped on purpose, and `$include` / `$exclude` filter top-level keys before emission: a key inside a nested map cannot be listed on its own. See [`emit()`](./mixins#emit-tokens-namespace-include-exclude-layer).

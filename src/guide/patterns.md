@@ -39,6 +39,10 @@ $shape-tokens: (
         --mg-color-primary: #0071d7;
         --mg-color-on-primary: #fff;
         --mg-color-surface: #f5f5f5;
+    }
+}
+@layer tokens {
+    :root {
         --mg-shape-small: 4px;
         --mg-shape-medium: 8px;
         --mg-shape-large: 16px;
@@ -46,6 +50,9 @@ $shape-tokens: (
 }
 ```
 :::
+
+Each `emit()` call writes its own `@layer` block. Blocks that share a name belong to the same layer, so both sets of
+tokens end up in `tokens`.
 
 ### Layer order
 
@@ -155,7 +162,7 @@ $dark-tokens: (
 
 ### Explicit selector (user-controlled)
 
-When using `$selector`, emit tokens directly inside the `scheme()` block — do not nest `:root` inside it, as that would generate an invalid descendant selector.
+When using `$selector`, emit tokens directly inside the `scheme()` block — do not nest `:root` inside it, as that would generate a descendant selector (`[data-theme='dark'] :root`) that never matches.
 
 ::: code-group
 ```scss
@@ -222,6 +229,9 @@ $button-tokens: (
 ```css
 :root {
     --mg-sys-primary: #0071d7;
+}
+
+:root {
     --mg-button-bg-color: var(--mg-sys-primary);
 }
 ```

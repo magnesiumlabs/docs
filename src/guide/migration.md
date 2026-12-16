@@ -5,13 +5,17 @@ description: Upgrade guide from Magnesium v4 to v5, covering the renamed API, re
 
 # Migrating from v4
 
-v5 is a full rewrite of the API. All functions and mixins have been renamed or replaced. The old API is **deprecated** and will be removed in v6.
+v5 is a full rewrite of the API. Every function and mixin except `validation()` has been renamed or replaced. The old API is **deprecated** and will be removed in v6.
 
 ## Breaking changes
 
 - `$prefix`/`$component` parameters renamed to `$namespace` everywhere.
-- `config()` mixin removed — use `@use ... with ($prefix: ...)` instead.
-- Sub-modules `@magnesium/theme/color` and `@magnesium/theme/shape` are removed.
+- `config()` mixin removed — use `@use ... with ($prefix: ...)` instead. Its `$color`, `$shape`, `$typeface` and
+  `$typescale` options, and the matching `$color`, `$shape`, `$typeface` and `$typescale` variables, are gone.
+- Sub-modules `@magnesium/theme/color`, `@magnesium/theme/shape`, `@magnesium/theme/typeface` and
+  `@magnesium/theme/typescale` are removed.
+- `debug()` mixin removed.
+- `validation()` no longer takes the unused third `$component` argument: passing one is a compile error.
 
 ## Before / after
 
@@ -110,6 +114,7 @@ $tokens: (
 | `emit-custom-props($tokens, "btn")`               | `emit($tokens, "btn")`                             |
 | `emit-color-scheme("dark")`                       | `scheme("dark")`                                   |
 | `emit-theme-vars($refs-map)`                      | `emit($tokens, "btn")`                             |
+| `validation($refs, $tokens, "btn")`               | `validation($refs, $tokens)`                       |
 
 ::: warning `emit-theme-vars()` is not `emit($refs-map)`
 In v4, `emit-theme-vars()` took the map returned by `create-theme-vars()` and re-emitted the values it carried, so
@@ -129,7 +134,9 @@ Import the compatibility layer to keep using the v4 API while migrating progress
 @use "@magnesium/theme/compat" as theme;
 ```
 
-The compat layer re-exposes the v4 API on top of v5 internals and emits a `@warn` on each deprecated call. It also re-exports part of the v5 API — `name()`, `refs()`, `variable()`, `validation()`, `emit()` and `scheme()` — so you can migrate call by call under a single import.
+The compat layer re-exposes the v4 core API on top of v5 internals and emits a `@warn` on each deprecated call. The
+removed sub-modules, `debug()` and the `config()` options other than `$prefix` are not part of it, and `validation()`
+takes two arguments, as in v5. It also re-exports part of the v5 API — `name()`, `refs()`, `variable()`, `validation()`, `emit()` and `scheme()` — so you can migrate call by call under a single import.
 
 ::: warning Not everything is available through compat
 `theme()` and `ref()` are **not** re-exported, and the compat `emit()` / `scheme()` do not accept `$layer` (nor `$selector` on `scheme()`). Reaching for any of them under a compat import fails to compile — import `@magnesium/theme` directly instead.

@@ -57,4 +57,5 @@ All functions and mixins now use a consistent `$namespace` parameter (without th
 
 ## Compat layer
 
-All v4 APIs are still available via the compatibility layer during migration. See the [migration guide](./migration).
+The v4 core API is still available through the compatibility layer during migration; the removed sub-modules are not.
+See the [migration guide](./migration).

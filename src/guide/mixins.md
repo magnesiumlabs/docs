@@ -19,9 +19,12 @@ Emits CSS custom property declarations from a tokens map. Nested maps are flatte
 |--------------|----------------------------------------------------------|---------|
 | `$tokens`    | The tokens map.                                          | —       |
 | `$namespace` | Namespace to prepend (without prefix).                   | `null`  |
-| `$include`   | List of token keys to emit. All others are skipped.      | `null`  |
-| `$exclude`   | List of token keys to skip.                              | `null`  |
+| `$include`   | List of top-level keys to emit. All others are skipped.  | `null`  |
+| `$exclude`   | List of top-level keys to skip.                          | `null`  |
 | `$layer`     | CSS cascade layer name. Wraps output in `@layer`.        | `null`  |
+
+`$include` and `$exclude` match top-level keys only: a nested map is kept or dropped as a whole, and the keys inside it
+cannot be filtered.
 
 ### Usage
 
@@ -142,8 +145,8 @@ Validates user-provided tokens against a reference schema, then emits the custom
 | `$refs`      | Reference schema — a map or list of supported token keys. | —       |
 | `$tokens`    | The user-provided tokens map.                             | —       |
 | `$namespace` | Namespace to prepend (without prefix).                    | `null`  |
-| `$include`   | List of token keys to emit.                               | `null`  |
-| `$exclude`   | List of token keys to skip.                               | `null`  |
+| `$include`   | List of top-level keys to emit.                           | `null`  |
+| `$exclude`   | List of top-level keys to skip.                           | `null`  |
 | `$layer`     | CSS cascade layer name. Wraps output in `@layer`.         | `null`  |
 
 ### Usage
