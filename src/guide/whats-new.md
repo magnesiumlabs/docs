@@ -7,6 +7,13 @@ description: "Highlights of the Magnesium v5 rewrite: a fully stateless, explici
 
 v5 is a full API rewrite focused on making every call stateless and explicit. Here are the highlights.
 
+## Since 5.4
+
+- **`$media` on `scheme()`**: follow the system preference and let a toggle force the scheme, in one call. See [`scheme()`](./mixins#with-selector-and-media).
+- **Dotted paths in `$include` and `$exclude`**: `"padding.top"` reaches a single nested key. See [`emit()`](./mixins#with-nested-maps).
+- **More errors at compile time**: `validation()` and `theme()` check nested tokens, `variable()` rejects a nested map, and `emit()` rejects anything that is not a map. See [Troubleshooting](./troubleshooting).
+- **Whole v5 API in the compat layer**, with a configurable prefix. See [Migrating from v4](./migration#compat-layer).
+
 ## New: `theme()` mixin
 
 Validates tokens against a reference schema and emits custom properties in a single call — no need to call `validation()` then `emit()` separately.

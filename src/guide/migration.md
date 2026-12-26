@@ -136,10 +136,14 @@ Import the compatibility layer to keep using the v4 API while migrating progress
 
 The compat layer re-exposes the v4 core API on top of v5 internals and emits a `@warn` on each deprecated call. The
 removed sub-modules, `debug()` and the `config()` options other than `$prefix` are not part of it, and `validation()`
-takes two arguments, as in v5. It also re-exports part of the v5 API — `name()`, `refs()`, `variable()`, `validation()`, `emit()` and `scheme()` — so you can migrate call by call under a single import.
+takes two arguments, as in v5. It also re-exports the whole v5 API, so you can migrate call by call under a single import, and accepts the prefix like the main module:
 
-::: warning Not everything is available through compat
-`theme()` and `ref()` are **not** re-exported, and the compat `emit()` / `scheme()` do not accept `$layer` (nor `$selector` on `scheme()`). Reaching for any of them under a compat import fails to compile — import `@magnesium/theme` directly instead.
+```scss
+@use "@magnesium/theme/compat" as theme with ($prefix: "ds");
+```
+
+::: info Before 5.4
+`theme()`, `ref()`, `$layer` and `$selector` were not available through the compat layer, and the prefix could only be set with `config()`.
 :::
 
 ::: warning

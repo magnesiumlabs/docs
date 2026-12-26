@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Fix common Magnesium compile errors, from unresolved imports and double configuration to unsupported tokens and invalid color schemes.
+description: Fix common Magnesium compile errors, from unresolved imports and double configuration to unknown tokens and invalid color schemes.
 ---
 
 # Troubleshooting
@@ -26,7 +26,7 @@ Error: This module was already loaded, so it can't be configured using "with".
 
 ## Declarations may only be used within style rules
 
-`emit()` outputs declarations, so it must be included inside a selector:
+`emit()` outputs declarations, so it must be included inside a selector. With `$layer`, the message is `emit() outputs declarations: include it inside a style rule, such as :root.`
 
 ```scss
 // ✗ Error
@@ -38,21 +38,35 @@ Error: This module was already loaded, so it can't be configured using "with".
 }
 ```
 
-## Unsupported token
-
-```
-Error: "Unsupported token: 'b'. Supported tokens: 'a'"
-```
-
-Raised by [`theme()`](./mixins#theme) and [`validation()`](./functions#validation) when a key is missing from the reference schema. Fix the typo, or add the key to `$refs`.
-
 ## Unknown token
 
 ```
 Error: "Unknown token: 'b'. Available tokens: 'a'"
 ```
 
-Raised by [`variable()`](./functions#variable) when the key is not in the tokens map you passed.
+Raised by [`variable()`](./functions#variable) when the key is not in the tokens map you passed, and by [`theme()`](./mixins#theme) and [`validation()`](./functions#validation) when a key is missing from the reference schema. Fix the typo, or add the key to the map.
+
+For a nested key, the message names its parent: `Unknown token: 'topp' in 'padding'`. Up to 5.4.1, `theme()` and `validation()` worded it `Unsupported token`.
+
+## Token is a nested map
+
+```
+Error: "Token 'padding' is a nested map. variable() only supports top-level, non-map tokens."
+```
+
+[`variable()`](./functions#variable) reads one value. Use [`refs()`](./functions#refs) for the whole map, or give `variable()` the nested map with its own namespace:
+
+```scss
+theme.variable(map.get($tokens, "padding"), "top", "button-padding")
+```
+
+## emit() expects a map of tokens
+
+```
+Error: "emit() expects a map of tokens, got '"primary"'."
+```
+
+The value is not a map, often because the parentheses hold a value without its key. Write `("primary": #0071d7)`.
 
 ## Invalid color scheme
 
@@ -64,4 +78,4 @@ Error: "Invalid color scheme 'blue'. Choose one of 'light, dark'."
 
 ## A token is not emitted
 
-`null` values are skipped on purpose, and `$include` / `$exclude` filter top-level keys before emission: a key inside a nested map cannot be listed on its own. See [`emit()`](./mixins#emit).
+`null` values are skipped on purpose: check that the value is not a `map.get()` on a missing key. `$include` and `$exclude` ignore unknown keys, so a typo there drops or keeps the wrong token without an error. Use a dotted path such as `"padding.top"` for a nested key. See [`emit()`](./mixins#emit).

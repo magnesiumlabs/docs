@@ -23,12 +23,12 @@ Emits CSS custom property declarations from a tokens map. Nested maps are flatte
 |--------------|----------|---------------------------------------------------------|---------|
 | `$tokens`    | `map`    | The tokens map.                                         | —       |
 | `$namespace` | `string` | Namespace to prepend (without prefix).                  | `null`  |
-| `$include`   | `list`   | List of top-level keys to emit. All others are skipped. | `null`  |
-| `$exclude`   | `list`   | List of top-level keys to skip.                         | `null`  |
+| `$include`   | `list`   | Keys or dotted paths to emit. All others are skipped.   | `null`  |
+| `$exclude`   | `list`   | Keys or dotted paths to skip.                           | `null`  |
 | `$layer`     | `string` | CSS cascade layer name. Wraps output in `@layer`.       | `null`  |
 
-`$include` and `$exclude` match top-level keys only: a nested map is kept or dropped as a whole, and the keys inside it
-cannot be filtered.
+A key alone keeps or drops its nested map as a whole. A dotted path such as `"padding.top"` reaches a single nested key.
+Unknown keys are ignored.
 
 ### Usage
 
@@ -136,6 +136,22 @@ $tokens: (
 ```
 :::
 
+Filter a nested key with its dotted path:
+
+::: code-group
+```scss
+:root {
+    @include theme.emit($tokens, "button", $include: ("padding.top",));
+}
+```
+
+```css
+:root {
+    --mg-button-padding-top: 12px;
+}
+```
+:::
+
 ---
 
 ## `theme()`
@@ -153,8 +169,8 @@ Validates user-provided tokens against a reference schema, then emits the custom
 | `$refs`      | `map \| list` | Reference schema: a map or list of supported token keys. | —       |
 | `$tokens`    | `map`         | The user-provided tokens map.                            | —       |
 | `$namespace` | `string`      | Namespace to prepend (without prefix).                   | `null`  |
-| `$include`   | `list`        | List of top-level keys to emit.                          | `null`  |
-| `$exclude`   | `list`        | List of top-level keys to skip.                          | `null`  |
+| `$include`   | `list`        | Keys or dotted paths to emit.                            | `null`  |
+| `$exclude`   | `list`        | Keys or dotted paths to skip.                            | `null`  |
 | `$layer`     | `string`      | CSS cascade layer name. Wraps output in `@layer`.        | `null`  |
 
 ### Usage
@@ -203,18 +219,19 @@ $refs: (
 ## `scheme()`
 
 ```scss
-@mixin scheme($scheme: "light", $selector: null, $layer: null)
+@mixin scheme($scheme: "light", $selector: null, $layer: null, $media: false)
 ```
 
-Scopes content to a color scheme. Without `$selector`, wraps in a `@media (prefers-color-scheme)` query. With `$selector`, wraps in a selector rule instead. With `$layer`, wraps the whole output in a named cascade layer.
+Scopes content to a color scheme. Without `$selector`, wraps in a `@media (prefers-color-scheme)` query. With `$selector`, wraps in a selector rule instead. With both `$selector` and `$media`, emits the two. With `$layer`, wraps the whole output in a named cascade layer.
 
 ### Parameters
 
 | Parameter   | Type     | Description                                                              | Default   |
 |-------------|----------|--------------------------------------------------------------------------|-----------|
 | `$scheme`   | `string` | The color scheme: `"light"` or `"dark"`.                                 | `"light"` |
-| `$selector` | `string` | A CSS selector to scope content. Bypasses the media query when provided. | `null`    |
+| `$selector` | `string` | A CSS selector to scope content. Replaces the media query by default.    | `null`    |
 | `$layer`    | `string` | CSS cascade layer name. Wraps the whole output in `@layer`.              | `null`    |
+| `$media`    | `bool`   | With `$selector`, emit the media query too, before the selector rule.    | `false`   |
 
 ### Usage
 
@@ -253,6 +270,33 @@ Scopes content to a color scheme. Without `$selector`, wraps in a `@media (prefe
 }
 ```
 :::
+
+### With `$selector` and `$media`
+
+One call follows the system preference and lets a toggle force the scheme. Include it inside a rule such as `:root`, and use `&` to target that rule:
+
+::: code-group
+```scss
+:root {
+    @include theme.scheme("dark", $selector: "&[data-theme='dark']", $media: true) {
+        --mg-color-primary: darkorange;
+    }
+}
+```
+
+```css
+@media (prefers-color-scheme: dark) {
+    :root {
+        --mg-color-primary: darkorange;
+    }
+}
+:root[data-theme=dark] {
+    --mg-color-primary: darkorange;
+}
+```
+:::
+
+This call alone cannot force light on a dark system: see [Following the system, with a toggle](./patterns#following-the-system-with-a-toggle).
 
 ### With `$layer`
 

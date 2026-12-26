@@ -155,7 +155,7 @@ $refs: theme.refs($tokens, "button");
 @function validation($refs, $tokens)
 ```
 
-Validates user-provided tokens against a reference schema. Throws `@error` with the list of supported tokens if an unknown key is found.
+Validates user-provided tokens against a reference schema. Throws `@error` with the list of available tokens if an unknown key is found.
 
 ### Parameters
 
@@ -196,7 +196,7 @@ $refs: ("text-color", "font-size");
 
 ### Errors
 
-Passing an unsupported token key throws a compile-time error:
+Passing an unknown token key throws a compile-time error:
 
 ```scss
 $tokens: (
@@ -204,7 +204,7 @@ $tokens: (
 );
 
 $validated: theme.validation($refs, $tokens);
-// → @error "Unsupported token: 'unknown-token'. Supported tokens: 'text-color, font-size'"
+// → @error "Unknown token: 'unknown-token'. Available tokens: 'text-color, font-size'"
 ```
 
 ---
@@ -215,7 +215,7 @@ $validated: theme.validation($refs, $tokens);
 @function variable($tokens, $token, $namespace: null, $fallback: false)
 ```
 
-Returns a `var()` expression for a single token key. Throws `@error` if the token is not in the map.
+Returns a `var()` expression for a single token key. Throws `@error` if the token is not in the map, or if its value is a nested map.
 
 ### Parameters
 

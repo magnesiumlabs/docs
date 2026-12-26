@@ -181,6 +181,55 @@ When using `$selector`, emit tokens directly inside the `scheme()` block — do 
 ```
 :::
 
+### Following the system, with a toggle
+
+With `$media`, one `scheme()` call covers both the system preference and the forced dark theme. Forcing light on a dark
+system takes its own rule, since it has to restore the light tokens:
+
+::: code-group
+```scss
+$light-tokens: (
+    "primary": #0071d7,
+    "surface": #f5f5f5
+);
+
+:root {
+    @include theme.emit($light-tokens, "color");
+
+    @include theme.scheme("dark", $selector: "&[data-theme='dark']", $media: true) {
+        @include theme.emit($dark-tokens, "color");
+    }
+
+    @include theme.scheme("light", $selector: "&[data-theme='light']") {
+        @include theme.emit($light-tokens, "color");
+    }
+}
+```
+
+```css
+:root {
+    --mg-color-primary: #0071d7;
+    --mg-color-surface: #f5f5f5;
+}
+@media (prefers-color-scheme: dark) {
+    :root {
+        --mg-color-primary: #00b2e9;
+        --mg-color-surface: #1a1a1a;
+    }
+}
+:root[data-theme=dark] {
+    --mg-color-primary: #00b2e9;
+    --mg-color-surface: #1a1a1a;
+}
+:root[data-theme=light] {
+    --mg-color-primary: #0071d7;
+    --mg-color-surface: #f5f5f5;
+}
+```
+:::
+
+Remove the `data-theme` attribute to follow the system again.
+
 ### Color scheme and flash of wrong theme
 
 Declare `color-scheme` next to the tokens so form controls and scrollbars follow the theme:
