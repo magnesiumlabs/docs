@@ -5,6 +5,21 @@ description: API reference for Magnesium's Sass functions for building prefixed 
 
 # Functions
 
+## Choosing a function
+
+Three functions return `var()` references. They differ by what you give them, and by what they check:
+
+| You have                        | Use                       | A misspelled token                       |
+|---------------------------------|---------------------------|------------------------------------------|
+| The tokens map, for one token   | [`variable()`](#variable) | Stops the build                          |
+| The tokens map, for every token | [`refs()`](#refs)         | Not checked: `map.get()` returns `null`  |
+| Only the token name             | [`ref()`](#ref)           | Not checked: the variable does not exist |
+
+Prefer `variable()` whenever the map is within reach. Keep `ref()` for custom properties declared elsewhere: another
+package, a stylesheet or JavaScript. [Creating a component](./creating-a-component) shows them working together.
+
+---
+
 ## `name()`
 
 ```scss
@@ -45,6 +60,10 @@ Use `name()` when you need the raw string to build a custom property name progra
 ```
 
 Returns a `var()` expression for a token name, using the configured prefix. Use it to reference a token across namespaces without hardcoding the prefix.
+
+::: warning The name is not checked
+`ref()` has no map to compare with, so a typo compiles to a variable that does not exist. Use [`variable()`](#variable) when you have the map.
+:::
 
 ### Parameters
 

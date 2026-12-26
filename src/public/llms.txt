@@ -9,7 +9,7 @@
 - [Configuration](https://magnesium.dev/guide/configuration): the global `$prefix` option
 - [Creating a component](https://magnesium.dev/guide/creating-a-component): checked design system tokens, component tokens, variants
 - [Patterns](https://magnesium.dev/guide/patterns): token layers, component theming, dark mode, aliasing
-- [Functions](https://magnesium.dev/guide/functions): `name()`, `ref()`, `refs()`, `validation()`, `variable()`
+- [Functions](https://magnesium.dev/guide/functions): `name()`, `ref()`, `refs()`, `validation()`, `variable()`; prefer `variable()` when the map is available, `ref()` is not checked
 - [Mixins](https://magnesium.dev/guide/mixins): `emit()`, `theme()`, `scheme()`
 - [Troubleshooting](https://magnesium.dev/guide/troubleshooting): common compile errors and fixes
 - [What's New in v5](https://magnesium.dev/guide/whats-new)
