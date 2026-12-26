@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-Documentation site for [Magnesium](https://magnesium.dev), a Sass framework for web design systems. Built with VitePress 2 (alpha) and Vue 3.
+Documentation site for [Magnesium](https://magnesium.dev), a Sass toolkit for design tokens. Built with VitePress 2 (alpha) and Vue 3.
 
 ## Commands
 
