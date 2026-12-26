@@ -73,6 +73,8 @@ The recommended pattern for a themeable component:
 3. Consume tokens in component rules with `variable()`.
 4. Let consumers override via `theme()`.
 
+For a component built on design system tokens, with variants, follow [Creating a component](./creating-a-component).
+
 ::: code-group
 ```scss
 @use "@magnesium/theme";

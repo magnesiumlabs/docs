@@ -87,6 +87,10 @@ Try it live on StackBlitz:
 
 [Open in StackBlitz](https://stackblitz.com/~/github.com/magnesiumlabs/magnesium)
 
+## Next step
+
+Build a themeable button on top of a small design system: [Creating a component](./creating-a-component).
+
 ## Coming from v4?
 
 See the [migration guide](./migration) for a complete mapping of the old API to v5.

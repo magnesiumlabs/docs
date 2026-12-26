@@ -183,6 +183,10 @@ gtag('config', '${gaId}');`
                 text: 'Guides',
                 items: [
                     {
+                        text: 'Creating a component',
+                        link: '/guide/creating-a-component'
+                    },
+                    {
                         text: 'Patterns',
                         link: '/guide/patterns'
                     }
